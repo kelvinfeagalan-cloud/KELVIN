@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title> Web Layout </title>
+
+<style>
+
+/* Container */
+.container {
+    display: flex;
+    width: 100%;
+}
+
+/* Article */
+article {
+    padding: 20px;
+    width: 70%;
+    background-color: white;
+    min-height: 300px;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 30%;
+    background: lightgrey;
+    padding: 20px;
+}
+
+.sidebar ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.sidebar ul li a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: black;
+}
+
+.sidebar ul li a:hover {
+    background: lightred;
+}
+
+/* Top Navigation */
+ul.nav {
+    display: flex;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    background-color:   #90EE90;
+}
+
+ul.nav li a {
+    display: block;
+    color: black;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+
+ul.nav li a:hover {
+    background-color: lightblue;
+    color: black;
+}
+
+/* Header */
+header {
+    background-color: green;
+    padding: 5px;
+    text-align: center;
+    font-size: 35px;
+    color: black;
+}
+
+/* Footer */
+footer {
+    background-color: lightgreen;
+    padding: 5px;
+    text-align: center;
+    color: black;
+}
+
+/* Clearfix */
+section::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h2> SDIHS </h2>
+    <h3 style="font-size: 18px;"> Santo Domingo Integrated High School </h3>
+</header>
+
+<!-- TOP NAVIGATION -->
+<ul class="nav">
+    <li> <a href="#" onclick="loadContent('home')"> Home </a> </li>
+    <li> <a href="#" onclick="loadContent('first quarter')"> First Quarter </a> </li>
+    <li> <a href="#" onclick="loadContent('second quarter')"> Second Quarter </a> </li>
+    <li> <a href="#" onclick="loadContent('about')"> About </a> </li>
+</ul>
+
+<section>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <nav class="sidebar">
+        <ul>
+            <li> <a href="#" onclick="loadContent('hoe')"> School Profile </a> </li>
+            <li> <a href="#" onclick="loadContent('shs')"> SHS </a> </li>
+            <li> <a href="#" onclick="loadContent('jhs')"> JHS </a> </li>
+        </ul>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <article id="content">
+        <h1> School Profile </h1>
+        <p>
+            Santo Domingo Integrated High School was founded in 1971. <br>
+            It is located at Barangay Santo Domingo, City of Santa Rosa, Laguna.
+        </p>
+    </article>
+
+</div>
+
+</section>
+
+<footer>
+    <p> © 2025 SDIHS </p>
+</footer>
+
+<script>
+
+function loadContent(section) {
+
+    const content = document.getElementById('content');
+
+    if (section === 'hoe') {
+        content.innerHTML = `
+            
+<h1 style="border:15px solid blue">Mission</h1>
+<p>To protect and promote the right of every Filipino to quality, equitable, culture-based, and complete basic education where:
+
+Students learn in a child-friendly, gender-sensitive, safe, and motivating environment.
+Teachers facilitate learning and constantly nurture every learner.
+Administrators and staff, as stewards of the institution, ensure an enabling and supportive environment for effective learning to happen.
+Family, community, and other stakeholders are actively engaged and share responsibility for developing life-long learners.</p>
+
+<h1 style="border:15px double green">Vision </h1>
+
+<p>We dream of Filipinos
+who passionately love their country
+and whose values and competencies
+enable them to realize their full potential
+
+<h1 style="border:15px dotted red">Core Values</h1>
+<p>Maka-Diyos (God-loving): This value emphasizes respect for all beliefs and the importance of ethical conduct. It fosters responsibility, honesty, and fairness in all interactions. It encourages students to reflect on their own beliefs and respect the diverse perspectives of others, leading to ethical decision-making and responsible citizenship.</p>
+        `;
+    }
+
+    else if (section === 'shs') {
+        content.innerHTML = `
+          
+            <h2>SHS</h2>
+            <p>ARGECEL L. TRESTIZA</p>
+            <p>MARINETH PULIDO</p>
+            <p>ANABEL CLEMENTE</p>
+            <p>JOCELYN M. PASOL</p>
+            <p>CRISTINE F. GERMINA</p>
+            <p>OFELIA S. FRANCO</p>
+            <p>JENNALYN R. ADATO</p>
+            <p>THELMA R. LINDO</p>
+            <p>SHELLA MAE V. MARAVILLA</p>
+            <p>RICHARD R. TUBILLO</p>
+            <p>JOSIE A. SOLLORANO</p>
+            <p>JONNADEL SARSABA</p>
+            <p>MIRAQUEL A. EMPERADOR</p>
+            <p>JOSEPH TRAJANO</p>
+        `;
+    }
+
+    else if (section === 'jhs') {
+        content.innerHTML = `
+            <h2> JHS </h2>
+            <p><a href=""> students ... </p>
+<p><a href="">Kelvin Fegalan</p>
+<p><a href="">Justin Jacinto</p>
+<p><a href="">Eduardo Mata</p>
+<p><a href="">Edgar Bernabe</p>
+<p><a href="">Carlo Amarles</p>
+<p><a href="">Nel Maling</p>
+        `;
+   }
+ 
+
+
+      
+    else if (section === 'first quarter') {
+        content.innerHTML = `
+        
+<h1>First Grading Period</h1>
+<a href="http://127.0.0.1:21644/main/0/storage/emulated/0/Kelvin.html">School Profile</a>
+<br>
+<a href="">Digital Art</a>
+<br><a href="http://127.0.0.1:21644/main/0/storage/emulated/0/buratski.html">PT1</a>
+<br><a href="http://127.0.0.1:21644/main/0/storage/emulated/0/pt2.html">PT2</a>
+        `;
+   }
+
+     else if (section === 'second quarter') {
+        content.innerHTML = `
+        <head>
+<title>e-porfolio</title>
+<link rel="icon" href="k.jpeg"type="image/x-icon">
+</head>
+<body style="text-align:center">
+<h1>Second Grading Period</h1>
+<a href="http://127.0.0.1:21644/main/0/storage/emulated/0/cod.html">IMAGE MAP</a>
+<br>
+<a href="http://127.0.0.1:21644/main/0/storage/emulated/0/Activity3.html">Earthquake</a>
+<br>
+<a href="http://127.0.0.1:21644/main/0/storage/emulated/0/act4.html">Table</a>
+
+
+        `;
+   }
+
+         if (section === 'home') {
+         content.innerHTML = `
+          
+        
+<body style="background:lightblue;text-align:center">
+
+
+<img src="marlon.jpeg""width="512"height="512">
+<h1><a class="highlight"
+href="https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://m.facebook.com/&ved=2ahUKEwjNkqK656OQAxXzYPUHHUaXD9IQFnoECBAQAQ&sqi=2&usg=AOvVaw34tVpM9makLRzsFbubYQeh">KELVIN CARL FEGALAN</a></h1>
+
+
+<hr style="width:100%;background-color:black; height: 2px">
+<h2><a class="highlight"
+href="https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://resilience.up.edu.ph/philippine-active-volcano-profiles/banahaw-philippine-active-volcano-profile/&ved=2ahUKEwjUgOev6KOQAxWEh68BHdB-BJAQFnoECFEQAQ&sqi=2&usg=AOvVaw1aloCg5ltlLyyIvmhsw2B7">10-BANAHAW</a></h2>
+
+
+<p id="banahaw">DON'T JUDGE THE BRA BY IT'S COVER ,GO UNDER IT AND DISCOVER</p>
+
+</body>
+
+
+        `;
+   }
+
+
+      else if (section === 'about') {
+        content.innerHTML = `
+<h1>Banahaw</h1>
+
+<p>Mount Banahaw is a dormant volcano located on the island of Luzon, Philippines. It is situated on the boundary between Laguna and Quezon provinces, approximately 80 kilometers southeast of Manila, the capital city of the Philippines.<hr>
+
+Here are some interesting facts about Mount Banahaw:<hr>
+
+- It is considered a sacred mountain by the local people, with a height of 2,170 meters (7,119 feet) above sea level.
+- The mountain is a popular hiking destination, with several trails leading to the summit.
+- It is home to several species of flora and fauna, including the Philippine eagle and the Philippine deer.
+- The mountain has several peaks, including the highest point, Mount Banahaw, and other notable peaks such as Mount San Cristobal and Mount Banahaw de Lucban.
+- The mountain is also known for its hot springs, waterfalls, and scenic views of the surrounding countryside.<hr>
+
+In terms of cultural significance, Mount Banahaw is considered a sacred site by the indigenous people of the area, who believe that the mountain is home to spirits and ancestors. The mountain is also a popular pilgrimage site, with many devotees visiting the mountain to pray and seek blessings.<hr>
+
+Overall, Mount Banahaw is a unique and fascinating destination that offers a mix of natural beauty, cultural significance, and adventure.</p>
+
+<h1><a class="highlight"
+href="https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://m.facebook.com/&ved=2ahUKEwjNkqK656OQAxXzYPUHHUaXD9IQFnoECBAQAQ&sqi=2&usg=AOvVaw34tVpM9makLRzsFbubYQeh">FB</a></h1>
+
+
+
+        `;
+   }
+
+       
+
+
+}
+
+
+</script>
+
+</body>
+</html>
